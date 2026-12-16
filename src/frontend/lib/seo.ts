@@ -76,6 +76,22 @@ function toOrganization(field: string) {
 }
 
 /**
+ * Membresía de schema.org. Sin fecha de alta es la `Organization` a secas; con
+ * ella (`since 10/2026`) se envuelve en un `OrganizationRole` con `startDate`
+ * ISO (`2026-10`), el patrón de schema.org para «miembro de X desde Y».
+ */
+function toMembership(entry: { date: string; issuer: string }) {
+  const org = toOrganization(entry.issuer)
+  const [, month, year] = entry.date.match(/(\d{1,2})\/(\d{4})/) ?? []
+  if (!year) return org
+  return {
+    '@type': 'OrganizationRole',
+    memberOf: org,
+    startDate: `${year}-${month.padStart(2, '0')}`,
+  }
+}
+
+/**
  * Áreas de conocimiento, por delante de la lista de tecnologías de `skills`.
  * Esa lista sola son herramientas ("Docker", "R"), y lo que un grafo de
  * conocimiento necesita para situar a una persona es el campo, no el stack.
@@ -120,9 +136,13 @@ export function buildPersonJsonLd(dict: Dictionary, lang: string) {
   const current = dict.experience.entries.filter((e) => e.date.trim().endsWith(presentWord))
 
   // Membresías: en Certificaciones son las entradas sin fecha (Mensa,
-  // Exponential), la misma regla con la que `Certifications` decide no
-  // pintar la fecha.
-  const memberships = dict.certifications.entries.filter((e) => !e.date)
+  // Exponential) o con fecha de alta, `{since} 10/2026` (Nova). Es la misma
+  // regla con la que `Certifications` decide qué pintar como fecha: un curso
+  // lleva su fecha de emisión suelta, una membresía la lleva con «desde».
+  const sinceWord = TOKENS.since[lang as keyof typeof TOKENS.since] ?? TOKENS.since.en
+  const memberships = dict.certifications.entries.filter(
+    (e) => !e.date || e.date.trim().startsWith(sinceWord)
+  )
 
   return {
     '@context': 'https://schema.org',
@@ -138,7 +158,7 @@ export function buildPersonJsonLd(dict: Dictionary, lang: string) {
           worksFor: current.map((e) => toOrganization(e.company)),
         }
       : {}),
-    ...(memberships.length > 0 ? { memberOf: memberships.map((e) => toOrganization(e.issuer)) } : {}),
+    ...(memberships.length > 0 ? { memberOf: memberships.map(toMembership) } : {}),
     alumniOf: institutions.map((name) => ({
       '@type': 'CollegeOrUniversity',
       name: stripMarkdownLinks(name),

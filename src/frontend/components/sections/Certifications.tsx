@@ -4,7 +4,7 @@ import SectionTitle from '@/components/ui/SectionTitle'
 import { getImageDimensions } from '@/lib/imageDimensions'
 import { renderText } from '@/lib/renderText'
 
-const FULL_BLEED_LOGOS = new Set(['mckinsey.webp', 'tef.svg'])
+const FULL_BLEED_LOGOS = new Set(['mckinsey.webp', 'tef.svg', 'nova.svg'])
 
 interface CertificationsProps {
   data: CertificationsData

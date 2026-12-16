@@ -267,6 +267,9 @@
           "Cofundador, junto a Carlos Cao y Yago Falgueras, de un programa de charlas, talleres técnicos y minihackathones para conectar el talento tecnológico de Santiago de Compostela, en colaboración con GPUL y The Exponential Fellowship y con el apoyo de la ETSE de la USC.",
           "Nuestro objetivo es cultivar ambición y exponer a la gente al ecosistema real que les espera en el mundo laboral."
         ],
+        "logo": [
+          "expresso.webp"
+        ],
         "links": [
           {
             "label": "Luma",
@@ -276,9 +279,6 @@
             "label": "El Correo Gallego",
             "url": "https://www.elcorreogallego.es/santiago/2026/10/14/tres-estudiantes-usc-impulsan-programa-135275230.amp.html"
           }
-        ],
-        "logo": [
-          "expresso.webp"
         ],
         "images": [
           "expresso-1.webp",
@@ -472,6 +472,14 @@
         ]
       },
       {
+        "date": "{since} 10/2026",
+        "title": "Miembro de la comunidad de Nova",
+        "issuer": "[Nova](https://www.novatalent.com/)",
+        "logo": [
+          "nova.svg"
+        ]
+      },
+      {
         "date": "08/2026",
         "title": "Claude Code in Action",
         "issuer": "Anthropic",
@@ -534,25 +542,33 @@
         "date": "08/2025",
         "title": "Apache Kafka desde cero",
         "issuer": "Udemy",
-        "logo": ["udemy.webp"]
+        "logo": [
+          "udemy.webp"
+        ]
       },
       {
         "date": "07/2025",
         "title": "Kubernetes al completo",
         "issuer": "Udemy",
-        "logo": ["udemy.webp"]
+        "logo": [
+          "udemy.webp"
+        ]
       },
       {
         "date": "07/2025",
         "title": "NestJS: desarrollo backend escalable con Node",
         "issuer": "Udemy",
-        "logo": ["udemy.webp"]
+        "logo": [
+          "udemy.webp"
+        ]
       },
       {
         "date": "02/2024",
         "title": "Quantum-Inspired Computing Workshop",
         "issuer": "FUJITSU, USC",
-        "logo": ["fujitsu.webp"]
+        "logo": [
+          "fujitsu.webp"
+        ]
       }
     ]
   },

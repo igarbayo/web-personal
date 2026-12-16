@@ -26,6 +26,7 @@ export const TOKENS = {
   present: { es: 'presente', en: 'present', gl: 'presente' },
   ongoing: { es: 'en curso', en: 'ongoing', gl: 'en curso' },
   expected: { es: 'previsto', en: 'expected', gl: 'previsto' },
+  since: { es: 'desde', en: 'since', gl: 'desde' },
 }
 
 // El panel está en español, así que la palabra que uno teclea sin pensar es la
@@ -34,6 +35,7 @@ export const TOKENS = {
 export const ALIASES = {
   presente: 'present',
   previsto: 'expected',
+  desde: 'since',
 }
 
 const TOKEN_PATTERN = /\{([A-Za-z]+)\}/g

@@ -160,6 +160,10 @@ magick Anthropic_logo.svg.webp -resize 800x -define webp:method=6 -quality 85 an
 
 Resultado: 800×90, 6,1 KB (−72 %). Como todos los logos de `TimelineEntry`, sus dimensiones intrínsecas se registran en `lib/imageDimensions.ts` (requisito de `next/image` al referenciar rutas dinámicas desde los diccionarios). Al ser un wordmark muy apaisado (8,9:1) se ve más fino que el resto dentro de la caja de `sm:w-32`, que es su proporción real.
 
+**Logo de Nova (`nova.svg`):** es el icono oficial de la marca (el `favicon.svg` de novatalent.com, 944 B): cuadrado turquesa `#0eb0a4` con esquinas redondeadas (`rx` ≈ 22 %) y la vela en blanco. Va **a sangre** (`FULL_BLEED_LOGOS` en `Certifications.tsx`, como McKinsey y Exponential), no en caja blanca con margen: el radio del propio SVG casi coincide con el `rounded-xl` de la caja de 54 px, así que las esquinas encajan sin bordes blancos. Sin variante oscura: el turquesa se lee igual sobre ambos fondos. Dimensiones 512×512 en `lib/imageDimensions.ts`.
+
+**Membresías con fecha de alta (`{since}`):** Mensa y Exponential no llevan fecha; Nova sí, escrita `{since} 10/2026` (se pinta «desde 10/2026», «since 10/2026»). `buildPersonJsonLd` trata como membresía toda entrada sin fecha **o** cuya fecha empieza por la palabra «desde/since», y las que traen fecha salen como `OrganizationRole` con `startDate` ISO (`2026-10`).
+
 **Marcador de umbral (Languages):** la línea/etiqueta "C1 Pass Threshold" usa `emerald-600 dark:emerald-400` (antes `blue-800`, ilegible en oscuro) — verde "aprobado", distinto del azul del acento y legible en ambos modos.
 
 ---
