@@ -77,7 +77,7 @@ function toOrganization(field: string) {
 
 /**
  * Membresía de schema.org. Sin fecha de alta es la `Organization` a secas; con
- * ella (`since 10/2026`) se envuelve en un `OrganizationRole` con `startDate`
+ * ella (`10/2026`) se envuelve en un `OrganizationRole` con `startDate`
  * ISO (`2026-10`), el patrón de schema.org para «miembro de X desde Y».
  */
 function toMembership(entry: { date: string; issuer: string }) {
@@ -135,14 +135,10 @@ export function buildPersonJsonLd(dict: Dictionary, lang: string) {
   const presentWord = TOKENS.present[lang as keyof typeof TOKENS.present] ?? TOKENS.present.en
   const current = dict.experience.entries.filter((e) => e.date.trim().endsWith(presentWord))
 
-  // Membresías: en Certificaciones son las entradas sin fecha (Mensa,
-  // Exponential) o con fecha de alta, `{since} 10/2026` (Nova). Es la misma
-  // regla con la que `Certifications` decide qué pintar como fecha: un curso
-  // lleva su fecha de emisión suelta, una membresía la lleva con «desde».
-  const sinceWord = TOKENS.since[lang as keyof typeof TOKENS.since] ?? TOKENS.since.en
-  const memberships = dict.certifications.entries.filter(
-    (e) => !e.date || e.date.trim().startsWith(sinceWord)
-  )
+  // Membresías: las entradas de Certificaciones marcadas con `membership`
+  // (Nova, con fecha de alta) y las que no llevan fecha (Mensa, Exponential),
+  // la misma regla con la que `Certifications` decide no pintar la fecha.
+  const memberships = dict.certifications.entries.filter((e) => e.membership || !e.date)
 
   return {
     '@context': 'https://schema.org',

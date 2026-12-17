@@ -28,7 +28,7 @@ class ContentService:
     # matter on this side: the backend never resolves them, it just refuses to
     # store one that does not exist, which would otherwise reach the site as
     # literal text.
-    CONTENT_TOKENS = {"present", "presente", "ongoing", "expected", "previsto", "since", "desde"}
+    CONTENT_TOKENS = {"present", "presente", "ongoing", "expected", "previsto"}
 
     @classmethod
     def get_all_dictionaries(cls) -> Dict[str, Dict[str, Any]]:

@@ -93,12 +93,12 @@ def test_validate_content_known_token_succeeds(auth_headers):
     assert validate_res.status_code == 200
 
 
-def test_validate_content_since_token_succeeds(auth_headers):
+def test_validate_content_membership_flag_succeeds(auth_headers):
     res = client.get("/api/v1/content/dictionaries", headers=auth_headers)
     data = res.json()
 
     for lang in ["en", "es", "gl"]:
-        data[lang]["certifications"]["entries"][0]["date"] = "{since} 10/2026"
+        data[lang]["certifications"]["entries"][0]["membership"] = True
 
     validate_res = client.post(
         "/api/v1/content/validate",

@@ -156,6 +156,8 @@ export interface VolunteeringData {
 
 export interface CertificationEntry {
   date: string
+  /** Membresía de una comunidad (Mensa, Exponential, Nova), con o sin fecha de alta. */
+  membership?: boolean
   title: string
   issuer: string
   bullets?: string[]

@@ -472,7 +472,8 @@
         ]
       },
       {
-        "date": "{since} 10/2026",
+        "date": "10/2026",
+        "membership": true,
         "title": "Nova Member",
         "issuer": "[Nova](https://www.novatalent.com/)",
         "logo": [

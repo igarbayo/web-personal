@@ -160,6 +160,7 @@ class VolunteeringData(BaseModel):
 
 class CertificationEntry(BaseModel):
     date: str
+    membership: Optional[bool] = None
     title: str
     issuer: str
     bullets: Optional[List[str]] = None
